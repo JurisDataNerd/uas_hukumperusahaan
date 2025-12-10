@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Soal Hukum Perusahaan - Persiapan UAS</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        
+        .modules {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        
+        .module-tag {
+            background-color: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .quiz-info {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .quiz-stats {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        #checkAnswers {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        #resetQuiz {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        #showAll {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .quiz-container {
+            margin-bottom: 40px;
+        }
+        
+        .question {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .module-indicator {
+            background-color: #ecf0f1;
+            color: #7f8c8d;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .question-text {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        
+        @media (min-width: 768px) {
+            .options {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .option {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 15px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background-color: #f0f7ff;
+            border-color: #3498db;
+        }
+        
+        .option.selected {
+            background-color: #e1f0ff;
+            border-color: #3498db;
+        }
+        
+        .option.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .option.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .option input {
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        
+        .explanation {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            border-left: 3px solid #f39c12;
+            display: none;
+        }
+        
+        .explanation.show {
+            display: block;
+        }
+        
+        .explanation-title {
+            font-weight: bold;
+            color: #e67e22;
+            margin-bottom: 5px;
+        }
+        
+        .results-container {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 40px;
+            text-align: center;
+            display: none;
+        }
+        
+        .results-container.show {
+            display: block;
+        }
+        
+        .score {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 10px 0;
+        }
+        
+        .score-message {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .performance {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .performance-item {
+            flex: 1;
+            min-width: 150px;
+            margin: 10px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.05);
+        }
+        
+        .performance-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .correct-answers .performance-value {
+            color: #28a745;
+        }
+        
+        .incorrect-answers .performance-value {
+            color: #dc3545;
+        }
+        
+        .empty-answers .performance-value {
+            color: #ffc107;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: #2ecc71;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Latihan Soal Hukum Perusahaan</h1>
+            <p class="subtitle">Persiapan Ujian Akhir Semester (UAS) - 40 Soal Pilihan Ganda - by Fauzan Arisanto</p>
+            
+            <div class="modules">
+                <span class="module-tag">Ruang Lingkup Perusahaan</span>
+                <span class="module-tag">Perseroan Terbatas</span>
+                <span class="module-tag">BUMN</span>
+                <span class="module-tag">Restrukturisasi Perusahaan</span>
+                <span class="module-tag">Tata Kelola Perusahaan (CG)</span>
+                <span class="module-tag">UMKM</span>
+                <span class="module-tag">Yayasan</span>
+                <span class="module-tag">Praktik Monopoli dan Persaingan Usaha Tidak Sehat</span>
+            </div>
+        </header>
+        
+        <div class="quiz-info">
+            <div class="quiz-stats">
+                <div class="stat">
+                    <div class="stat-value">40</div>
+                    <div class="stat-label">Soal</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="answeredCount">0</div>
+                    <div class="stat-label">Terjawab</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="remainingCount">40</div>
+                    <div class="stat-label">Tersisa</div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button id="showAll">Tampilkan Semua Pembahasan</button>
+                <button id="resetQuiz">Reset Jawaban</button>
+                <button id="checkAnswers">Periksa Jawaban</button>
+            </div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="quizProgress"></div>
+        </div>
+        
+        <div class="quiz-container" id="quizContainer">
+            <!-- Soal akan di-generate oleh JavaScript -->
+        </div>
+        
+        <div class="results-container" id="resultsContainer">
+            <h2>Hasil Latihan Soal</h2>
+            <div class="score" id="finalScore">0/40</div>
+            <div class="score-message" id="scoreMessage"></div>
+            
+            <div class="performance">
+                <div class="performance-item correct-answers">
+                    <div class="performance-value" id="correctCount">0</div>
+                    <div>Jawaban Benar</div>
+                </div>
+                <div class="performance-item incorrect-answers">
+                    <div class="performance-value" id="incorrectCount">0</div>
+                    <div>Jawaban Salah</div>
+                </div>
+                <div class="performance-item empty-answers">
+                    <div class="performance-value" id="emptyCount">0</div>
+                    <div>Tidak Dijawab</div>
+                </div>
+            </div>
+            
+            <button id="reviewAnswers">Tinjau Jawaban</button>
+        </div>
+        
+        <footer>
+            <p>Latihan Soal Persiapan UAS - Hukum Perusahaan - by Fauzan Arisanto &copy; 2025</p>
+            <p>Gunakan latihan ini untuk menguji pemahaman Anda sebelum Ujian Akhir Semester</p>
+        </footer>
+    </div>
+
+    <script>
+        // Data soal untuk 40 nomor
+        const questions = [
+            // Modul 1: Ruang Lingkup Perusahaan (5 soal)
+            {
+                id: 1,
+                module: "Ruang Lingkup Perusahaan",
+                question: "Menurut Undang-Undang Nomor 40 Tahun 2007 tentang Perseroan Terbatas, yang dimaksud dengan perusahaan adalah:",
+                options: [
+                    "Badan hukum yang merupakan persekutuan modal, didirikan berdasarkan perjanjian, melakukan kegiatan usaha dengan modal dasar yang seluruhnya terbagi dalam saham",
+                    "Setiap bentuk usaha yang menjalankan setiap jenis usaha yang bersifat tetap dan terus menerus dan didirikan, bekerja serta berkedudukan dalam wilayah Negara Republik Indonesia",
+                    "Organisasi ekonomi yang mempunyai tujuan untuk memperoleh keuntungan dengan memproduksi dan menjual barang atau jasa",
+                    "Setiap bentuk usaha yang berbadan hukum atau tidak berbadan hukum, yang didirikan dan berkedudukan dalam wilayah Negara Republik Indonesia"
+                ],
+                correctAnswer: 1,
+                explanation: "Menurut Pasal 1 angka 1 UU No. 40/2007 tentang Perseroan Terbatas, perusahaan adalah setiap bentuk usaha yang menjalankan setiap jenis usaha yang bersifat tetap dan terus menerus dan didirikan, bekerja serta berkedudukan dalam wilayah Negara Republik Indonesia."
+            },
+            {
+                id: 2,
+                module: "Ruang Lingkup Perusahaan",
+                question: "Badan usaha yang tidak berbadan hukum tetapi dapat melakukan perbuatan hukum adalah:",
+                options: [
+                    "Perseroan Terbatas (PT)",
+                    "Firma (Fa)",
+                    "Yayasan",
+                    "Koperasi"
+                ],
+                correctAnswer: 1,
+                explanation: "Firma adalah badan usaha yang tidak berbadan hukum tetapi dapat melakukan perbuatan hukum. Firma didirikan oleh dua orang atau lebih dengan nama bersama dan tanggung jawab masing-masing anggota bersifat pribadi untuk keseluruhan."
+            },
+            {
+                id: 3,
+                module: "Ruang Lingkup Perusahaan",
+                question: "Bentuk badan usaha yang modalnya diperoleh dari penjualan saham kepada publik disebut:",
+                options: [
+                    "Perseroan Terbatas Tertutup",
+                    "Perseroan Terbatas Terbuka",
+                    "Commanditaire Vennootschap (CV)",
+                    "Perusahaan Perseorangan"
+                ],
+                correctAnswer: 1,
+                explanation: "Perseroan Terbatas Terbuka (PT Tbk) adalah bentuk badan usaha yang modalnya diperoleh dari penjualan saham kepada publik melalui pasar modal. Sahamnya dapat diperjualbelikan di bursa efek."
+            },
+            {
+                id: 4,
+                module: "Ruang Lingkup Perusahaan",
+                question: "Menurut hukum perusahaan, asas domisili merupakan:",
+                options: [
+                    "Asas yang menentukan kewarganegaraan perusahaan berdasarkan tempat pendiriannya",
+                    "Asas yang menentukan tempat kedudukan hukum suatu perusahaan",
+                    "Asas yang menentukan hukum yang berlaku bagi perusahaan asing yang beroperasi di Indonesia",
+                    "Asas yang menentukan tempat perusahaan melakukan kegiatan usaha utamanya"
+                ],
+                correctAnswer: 1,
+                explanation: "Asas domisili menentukan tempat kedudukan hukum suatu perusahaan. Domisili hukum perusahaan penting untuk menentukan pengadilan mana yang berwenang menangani sengketa dan di mana perusahaan dapat digugat."
+            },
+            {
+                id: 5,
+                module: "Ruang Lingkup Perusahaan",
+                question: "Perusahaan sebagai subjek hukum memiliki hak dan kewajiban. Pernyataan berikut yang benar mengenai kedudukan perusahaan sebagai subjek hukum adalah:",
+                options: [
+                    "Semua perusahaan merupakan subjek hukum",
+                    "Hanya perusahaan berbadan hukum yang merupakan subjek hukum",
+                    "Perusahaan tidak berbadan hukum juga dapat menjadi subjek hukum",
+                    "Perusahaan perseorangan bukan subjek hukum melainkan objek hukum"
+                ],
+                correctAnswer: 1,
+                explanation: "Hanya perusahaan berbadan hukum (seperti PT, Yayasan, Koperasi) yang merupakan subjek hukum, artinya memiliki hak dan kewajiban sendiri yang terpisah dari para pendirinya. Perusahaan tidak berbadan hukum (seperti Firma, CV) bukan subjek hukum."
+            },
+            
+            // Modul 2: Perseroan Terbatas (5 soal)
+            {
+                id: 6,
+                module: "Perseroan Terbatas",
+                question: "Modal dasar minimum untuk mendirikan Perseroan Terbatas menurut UU No. 40 Tahun 2007 adalah:",
+                options: [
+                    "Rp 50.000.000 (lima puluh juta rupiah)",
+                    "Rp 100.000.000 (seratus juta rupiah)",
+                    "Tidak ada ketentuan minimum",
+                    "Rp 500.000.000 (lima ratus juta rupiah)"
+                ],
+                correctAnswer: 0,
+                explanation: "Menurut Pasal 32 ayat 1 UU No. 40/2007, modal dasar Perseroan Terbatas paling sedikit Rp 50.000.000 (lima puluh juta rupiah). Ketentuan ini dapat berbeda untuk jenis usaha tertentu yang diatur dalam peraturan khusus."
+            },
+            {
+                id: 7,
+                module: "Perseroan Terbatas",
+                question: "Organ Perseroan Terbatas yang mempunyai wewenang untuk mengangkat dan memberhentikan Direksi adalah:",
+                options: [
+                    "Rapat Umum Pemegang Saham (RUPS)",
+                    "Dewan Komisaris",
+                    "Direksi",
+                    "Notaris"
+                ],
+                correctAnswer: 0,
+                explanation: "Rapat Umum Pemegang Saham (RUPS) memiliki wewenang untuk mengangkat dan memberhentikan anggota Direksi sesuai dengan Pasal 94 ayat 1 UU No. 40/2007 tentang Perseroan Terbatas."
+            },
+            {
+                id: 8,
+                module: "Perseroan Terbatas",
+                question: "Tanggung jawab pemegang saham dalam Perseroan Terbatas adalah:",
+                options: [
+                    "Tanggung jawab pribadi yang tidak terbatas",
+                    "Tanggung jawab terbatas pada jumlah saham yang dimiliki",
+                    "Tanggung jawab bersama tanpa batas",
+                    "Tidak memiliki tanggung jawab apapun"
+                ],
+                correctAnswer: 1,
+                explanation: "Pemegang saham dalam Perseroan Terbatas memiliki tanggung jawab terbatas, yaitu sebesar saham yang dimilikinya. Ini merupakan prinsip limited liability yang menjadi ciri khas PT."
+            },
+            {
+                id: 9,
+                module: "Perseroan Terbatas",
+                question: "Dokumen yang harus dibuat pertama kali dalam pendirian Perseroan Terbatas adalah:",
+                options: [
+                    "Akta Pendirian",
+                    "Surat Izin Usaha",
+                    "NPWP Perusahaan",
+                    "Anggaran Dasar"
+                ],
+                correctAnswer: 3,
+                explanation: "Dalam pendirian Perseroan Terbatas, dokumen pertama yang harus dibuat adalah Anggaran Dasar (Articles of Association) yang memuat nama, tujuan, kegiatan usaha, dan ketentuan lainnya tentang PT tersebut."
+            },
+            {
+                id: 10,
+                module: "Perseroan Terbatas",
+                question: "Dalam hal Perseroan Terbatas dinyatakan pailit, maka harta pribadi Direksi:",
+                options: [
+                    "Ikut dipertanggungjawabkan untuk melunasi utang perusahaan",
+                    "Tidak dapat dipertanggungjawabkan untuk melunasi utang perusahaan",
+                    "Dapat dipertanggungjawabkan jika Direksi lalai",
+                    "Hanya dipertanggungjawabkan sebesar gaji yang diterima"
+                ],
+                correctAnswer: 2,
+                explanation: "Berdasarkan prinsip limited liability, harta pribadi Direksi tidak dapat dipertanggungjawabkan untuk utang perusahaan. Namun, jika Direksi melakukan kelalaian yang menyebabkan kepailitan, mereka dapat dimintai pertanggungjawaban secara pribadi."
+            },
+            
+            // Modul 3: BUMN (5 soal)
+            {
+                id: 11,
+                module: "BUMN",
+                question: "Bentuk Badan Usaha Milik Negara yang seluruh modalnya dimiliki oleh negara dan tidak terbagi atas saham adalah:",
+                options: [
+                    "Perum (Perusahaan Umum)",
+                    "Persero (Perseroan Terbatas)",
+                    "Perjan (Perusahaan Jawatan)",
+                    "Perusahaan Daerah"
+                ],
+                correctAnswer: 0,
+                explanation: "Perum (Perusahaan Umum) adalah BUMN yang seluruh modalnya dimiliki negara dan tidak terbagi atas saham. Perum bertujuan untuk kemanfaatan umum berupa penyediaan barang dan/atau jasa."
+            },
+            {
+                id: 12,
+                module: "BUMN",
+                question: "BUMN yang berbentuk Perseroan Terbatas dimana sahamnya dimiliki paling sedikit 51% oleh negara disebut:",
+                options: [
+                    "Perusahaan Umum (Perum)",
+                    "Perusahaan Jawatan (Perjan)",
+                    "Persero (Perseroan Terbatas)",
+                    "Perusahaan Daerah"
+                ],
+                correctAnswer: 2,
+                explanation: "Persero adalah BUMN yang berbentuk Perseroan Terbatas dimana sahamnya dimiliki paling sedikit 51% oleh negara. Persero diatur dalam UU No. 19 Tahun 2003 tentang BUMN."
+            },
+            {
+                id: 13,
+                module: "BUMN",
+                question: "Lembaga yang berwenang memberikan persetujuan atas pendirian, pembubaran, penggabungan, dan pengambilalihan BUMN adalah:",
+                options: [
+                    "Menteri BUMN",
+                    "Presiden Republik Indonesia",
+                    "Dewan Perwakilan Rakyat (DPR)",
+                    "Badan Pemeriksa Keuangan (BPK)"
+                ],
+                correctAnswer: 0,
+                explanation: "Berdasarkan UU No. 19 Tahun 2003 tentang BUMN, Menteri BUMN berwenang memberikan persetujuan atas pendirian, pembubaran, penggabungan, dan pengambilalihan BUMN."
+            },
+            {
+                id: 14,
+                module: "BUMN",
+                question: "Tujuan utama pendirian BUMN menurut UU No. 19 Tahun 2003 adalah:",
+                options: [
+                    "Hanya mencari keuntungan sebesar-besarnya",
+                    "Memberikan kontribusi pada perkembangan perekonomian nasional",
+                    "Memonopoli seluruh sektor usaha strategis",
+                    "Menggantikan peran swasta dalam perekonomian"
+                ],
+                correctAnswer: 1,
+                explanation: "Menurut Pasal 2 UU No. 19/2003, tujuan BUMN adalah memberikan kontribusi pada perkembangan perekonomian nasional pada umumnya dan penerimaan negara pada khususnya."
+            },
+            {
+                id: 15,
+                module: "BUMN",
+                question: "Kekayaan BUMN yang dipisahkan dari Anggaran Pendapatan dan Belanja Negara (APBN) merupakan:",
+                options: [
+                    "Harta pribadi direksi BUMN",
+                    "Kekayaan negara yang dikelola BUMN",
+                    "Harta milik daerah",
+                    "Aset yang dapat diperjualbelikan secara bebas"
+                ],
+                correctAnswer: 1,
+                explanation: "Kekayaan BUMN merupakan kekayaan negara yang dipisahkan dari APBN dan dikelola oleh BUMN tersebut. Kekayaan ini bukan milik pribadi direksi atau pegawai BUMN."
+            },
+            
+            // Modul 4: Restrukturisasi Perusahaan (5 soal)
+            {
+                id: 16,
+                module: "Restrukturisasi Perusahaan",
+                question: "Upaya hukum yang dilakukan perusahaan untuk memperbaiki struktur keuangan dan operasionalnya agar dapat berjalan lebih efisien disebut:",
+                options: [
+                    "Likuidasi",
+                    "Restrukturisasi",
+                    "Merger",
+                    "Akuisisi"
+                ],
+                correctAnswer: 1,
+                explanation: "Restrukturisasi adalah upaya hukum yang dilakukan perusahaan untuk memperbaiki struktur keuangan dan operasionalnya agar dapat berjalan lebih efisien, termasuk reorganisasi utang, perubahan manajemen, atau perubahan struktur organisasi."
+            },
+            {
+                id: 17,
+                module: "Restrukturisasi Perusahaan",
+                question: "Penggabungan dua atau lebih perusahaan dengan cara mendirikan perusahaan baru dan membubarkan perusahaan yang bergabung tanpa proses likuidasi disebut:",
+                options: [
+                    "Konsolidasi",
+                    "Merger",
+                    "Akuisisi",
+                    "Joint Venture"
+                ],
+                correctAnswer: 0,
+                explanation: "Konsolidasi adalah penggabungan dua atau lebih perusahaan dengan cara mendirikan perusahaan baru dan membubarkan perusahaan yang bergabung tanpa proses likuidasi. Perusahaan baru tersebut akan mengambil alih semua aktiva dan pasiva perusahaan yang dibubarkan."
+            },
+            {
+                id: 18,
+                module: "Restrukturisasi Perusahaan",
+                question: "Dalam merger, perusahaan yang tetap berdiri dan menerima pengalihan aset serta liabilitas dari perusahaan yang merger disebut:",
+                options: [
+                    "Perusahaan bergabung (merged company)",
+                    "Perusahaan yang mengakuisisi (acquiring company)",
+                    "Perusahaan surviving (surviving company)",
+                    "Perusahaan induk (parent company)"
+                ],
+                correctAnswer: 2,
+                explanation: "Dalam merger, perusahaan yang tetap berdiri dan menerima pengalihan aset serta liabilitas dari perusahaan yang merger disebut perusahaan surviving (surviving company). Perusahaan yang merger akan bubar."
+            },
+            {
+                id: 19,
+                module: "Restrukturisasi Perusahaan",
+                question: "Pemecahan satu perusahaan menjadi dua atau lebih perusahaan dengan cara memisahkan divisi atau unit usaha tertentu menjadi perusahaan yang berdiri sendiri disebut:",
+                options: [
+                    "Spin-off",
+                    "Split-off",
+                    "Divestasi",
+                    "Likuidasi"
+                ],
+                correctAnswer: 0,
+                explanation: "Spin-off adalah pemecahan satu perusahaan menjadi dua atau lebih perusahaan dengan cara memisahkan divisi atau unit usaha tertentu menjadi perusahaan yang berdiri sendiri. Pemegang saham perusahaan asal biasanya menerima saham perusahaan baru."
+            },
+            {
+                id: 20,
+                module: "Restrukturisasi Perusahaan",
+                question: "Restrukturisasi utang perusahaan melalui pengurangan jumlah pokok utang, penurunan suku bunga, atau perpanjangan jangka waktu pembayaran disebut:",
+                options: [
+                    "Debt equity swap",
+                    "Debt rescheduling",
+                    "Debt forgiveness",
+                    "Debt restructuring"
+                ],
+                correctAnswer: 3,
+                explanation: "Debt restructuring adalah restrukturisasi utang perusahaan melalui pengurangan jumlah pokok utang, penurunan suku bunga, atau perpanjangan jangka waktu pembayaran. Ini dilakukan agar perusahaan dapat memenuhi kewajiban utangnya."
+            },
+            
+            // Modul 5: Tata Kelola Perusahaan (CG) (5 soal)
+            {
+                id: 21,
+                module: "Tata Kelola Perusahaan (CG)",
+                question: "Prinsip tata kelola perusahaan yang menekankan keadilan dalam memperlakukan semua pemegang saham, termasuk pemegang saham minoritas dan asing adalah:",
+                options: [
+                    "Fairness",
+                    "Transparency",
+                    "Accountability",
+                    "Responsibility"
+                ],
+                correctAnswer: 0,
+                explanation: "Prinsip fairness dalam tata kelola perusahaan menekankan keadilan dalam memperlakukan semua pemegang saham, termasuk pemegang saham minoritas dan asing. Semua pemegang saham harus mendapat perlakukan yang sama."
+            },
+            {
+                id: 22,
+                module: "Tata Kelola Perusahaan (CG)",
+                question: "Dewan Komisaris dalam tata kelola perusahaan berfungsi sebagai:",
+                options: [
+                    "Pelaksana operasional perusahaan sehari-hari",
+                    "Pengawas kinerja Direksi",
+                    "Penanggung jawab hukum perusahaan",
+                    "Pemegang saham mayoritas"
+                ],
+                correctAnswer: 1,
+                explanation: "Dewan Komisaris dalam tata kelola perusahaan berfungsi sebagai pengawas kinerja Direksi dan memberikan nasihat kepada Direksi. Dewan Komisaris bertanggung jawab kepada RUPS."
+            },
+            {
+                id: 23,
+                module: "Tata Kelola Perusahaan (CG)",
+                question: "Komite audit dalam struktur tata kelola perusahaan bertugas:",
+                options: [
+                    "Menyusun laporan keuangan perusahaan",
+                    "Melakukan audit internal dan mengawasi proses audit eksternal",
+                    "Menetapkan gaji direksi dan dewan komisaris",
+                    "Mengawasi operasional perusahaan sehari-hari"
+                ],
+                correctAnswer: 1,
+                explanation: "Komite audit bertugas melakukan audit internal dan mengawasi proses audit eksternal, serta memastikan ketaatan perusahaan terhadap peraturan yang berlaku. Komite audit biasanya dibentuk oleh Dewan Komisaris."
+            },
+            {
+                id: 24,
+                module: "Tata Kelola Perusahaan (CG)",
+                question: "Konsep tata kelola perusahaan yang baik (good corporate governance) pertama kali diperkenalkan secara formal di Indonesia melalui:",
+                options: [
+                    "Undang-Undang Perseroan Terbatas",
+                    "Keputusan Menteri BUMN",
+                    "Pedoman GCG dari Komite Nasional Kebijakan Governance (KNKG)",
+                    "Peraturan Otoritas Jasa Keuangan (OJK)"
+                ],
+                correctAnswer: 2,
+                explanation: "Konsep tata kelola perusahaan yang baik (good corporate governance) pertama kali diperkenalkan secara formal di Indonesia melalui Pedoman GCG dari Komite Nasional Kebijakan Governance (KNKG) yang dibentuk tahun 1999."
+            },
+            {
+                id: 25,
+                module: "Tata Kelola Perusahaan (CG)",
+                question: "Prinsip tata kelola perusahaan yang mewajibkan perusahaan untuk mengungkapkan informasi material dan relevan mengenai perusahaan secara tepat waktu dan akurat adalah:",
+                options: [
+                    "Fairness",
+                    "Transparency",
+                    "Accountability",
+                    "Independence"
+                ],
+                correctAnswer: 1,
+                explanation: "Prinsip transparency mewajibkan perusahaan untuk mengungkapkan informasi material dan relevan mengenai perusahaan secara tepat waktu dan akurat kepada semua pemangku kepentingan."
+            },
+            
+            // Modul 6: Ruang Lingkup Perusahaan (5 soal)
+            {
+                id: 26,
+                module: "Ruang Lingkup Perusahaan",
+                question: "Penggolongan perusahaan berdasarkan bentuk hukumnya dibedakan menjadi:",
+                options: [
+                    "Perusahaan berbadan hukum dan tidak berbadan hukum",
+                    "Perusahaan besar, menengah, dan kecil",
+                    "Perusahaan jasa, dagang, dan manufaktur",
+                    "Perusahaan milik negara dan milik swasta"
+                ],
+                correctAnswer: 0,
+                explanation: "Berdasarkan bentuk hukumnya, perusahaan dibedakan menjadi perusahaan berbadan hukum (seperti PT, Koperasi, Yayasan) dan perusahaan tidak berbadan hukum (seperti Firma, CV, Perusahaan Perseorangan)."
+            },
+            {
+                id: 27,
+                module: "Ruang Lingkup Perusahaan",
+                question: "Perusahaan yang didirikan oleh seorang pengusaha dengan tanggung jawab pribadi yang tidak terbatas atas segala perikatan perusahaan disebut:",
+                options: [
+                    "Perseroan Terbatas",
+                    "Firma",
+                    "Commanditaire Vennootschap (CV)",
+                    "Perusahaan Perseorangan"
+                ],
+                correctAnswer: 3,
+                explanation: "Perusahaan Perseorangan adalah perusahaan yang didirikan oleh seorang pengusaha dengan tanggung jawab pribadi yang tidak terbatas atas segala perikatan perusahaan. Pemilik bertanggung jawab penuh dengan seluruh hartanya."
+            },
+            {
+                id: 28,
+                module: "Ruang Lingkup Perusahaan",
+                question: "Dalam hukum perusahaan, doktrin piercing the corporate veil dapat diterapkan ketika:",
+                options: [
+                    "Perusahaan mengalami kerugian",
+                    "Direksi melakukan tindakan melawan hukum",
+                    "Pemegang saham menyalahgunakan badan hukum untuk tujuan pribadi",
+                    "Perusahaan tidak membayar pajak"
+                ],
+                correctAnswer: 2,
+                explanation: "Doktrin piercing the corporate veil dapat diterapkan ketika pemegang saham menyalahgunakan badan hukum untuk tujuan pribadi yang melawan hukum atau merugikan pihak lain. Dalam hal ini, tanggung jawab terbatas dapat dikesampingkan."
+            },
+            {
+                id: 29,
+                module: "Ruang Lingkup Perusahaan",
+                question: "Perusahaan sebagai objek hukum memiliki arti bahwa perusahaan dapat:",
+                options: [
+                    "Memiliki hak dan kewajiban sendiri",
+                    "Digugat dan menggugat di pengadilan",
+                    "Menjadi subjek perjanjian",
+                    "Diperjualbelikan, diwariskan, atau dijadikan jaminan"
+                ],
+                correctAnswer: 3,
+                explanation: "Sebagai objek hukum, perusahaan dapat diperjualbelikan, diwariskan, atau dijadikan jaminan. Hak-hak atas perusahaan dapat dialihkan kepada pihak lain sesuai dengan ketentuan hukum yang berlaku."
+            },
+            {
+                id: 30,
+                module: "Ruang Lingkup Perusahaan",
+                question: "Yang termasuk dalam ruang lingkup hukum perusahaan adalah:",
+                options: [
+                    "Hukum perdata dan hukum pidana",
+                    "Hukum yang mengatur pendirian, kegiatan, dan pembubaran perusahaan",
+                    "Hukum yang mengatur hubungan industrial",
+                    "Hukum yang mengatur perpajakan perusahaan"
+                ],
+                correctAnswer: 1,
+                explanation: "Ruang lingkup hukum perusahaan mencakup hukum yang mengatur pendirian, kegiatan, dan pembubaran perusahaan, termasuk hubungan hukum antara perusahaan dengan pihak lain serta tanggung jawab pengurus perusahaan."
+            },
+            
+            // Modul 7: UMKM (5 soal)
+            {
+                id: 31,
+                module: "UMKM",
+                question: "Berdasarkan UU No. 20 Tahun 2008, usaha mikro adalah usaha produktif milik orang perorangan atau badan usaha perorangan dengan kriteria kekayaan bersih maksimal:",
+                options: [
+                    "Rp 50.000.000",
+                    "Rp 300.000.000",
+                    "Rp 2.500.000.000",
+                    "Rp 50.000.000.000"
+                ],
+                correctAnswer: 0,
+                explanation: "Menurut UU No. 20 Tahun 2008, usaha mikro memiliki kekayaan bersih maksimal Rp 50.000.000 (lima puluh juta rupiah) tidak termasuk tanah dan bangunan tempat usaha."
+            },
+            {
+                id: 32,
+                module: "UMKM",
+                question: "Badan usaha yang termasuk dalam kategori Usaha Kecil dan Menengah (UKM) berdasarkan UU No. 20 Tahun 2008 adalah:",
+                options: [
+                    "Hanya perusahaan perorangan",
+                    "Hanya badan hukum tertentu",
+                    "Orang perorangan atau badan usaha yang tidak termasuk usaha besar",
+                    "Hanya koperasi kecil"
+                ],
+                correctAnswer: 2,
+                explanation: "Berdasarkan UU No. 20 Tahun 2008, UKM mencakup orang perorangan atau badan usaha yang tidak termasuk usaha besar, dengan kriteria kekayaan bersih dan hasil penjualan tahunan tertentu."
+            },
+            {
+                id: 33,
+                module: "UMKM",
+                question: "Lembaga pemerintah yang bertanggung jawab dalam pembinaan dan pengembangan UMKM di Indonesia adalah:",
+                options: [
+                    "Kementerian Keuangan",
+                    "Kementerian Koperasi dan UKM",
+                    "Kementerian Perindustrian",
+                    "Otoritas Jasa Keuangan (OJK)"
+                ],
+                correctAnswer: 1,
+                explanation: "Kementerian Koperasi dan UKM adalah lembaga pemerintah yang bertanggung jawab dalam pembinaan dan pengembangan UMKM di Indonesia sesuai dengan tugas dan fungsinya."
+            },
+            {
+                id: 34,
+                module: "UMKM",
+                question: "Program Kredit Usaha Rakyat (KUR) merupakan fasilitas kredit dari pemerintah yang ditujukan untuk:",
+                options: [
+                    "Semua jenis perusahaan besar",
+                    "Hanya perusahaan milik BUMN",
+                    "UMKM dan koperasi dengan subsidi bunga",
+                    "Perusahaan asing yang berinvestasi di Indonesia"
+                ],
+                correctAnswer: 2,
+                explanation: "Program Kredit Usaha Rakyat (KUR) merupakan fasilitas kredit dari pemerintah yang ditujukan untuk UMKM dan koperasi dengan subsidi bunga, untuk mendorong pertumbuhan usaha kecil dan menengah."
+            },
+            {
+                id: 35,
+                module: "UMKM",
+                question: "Salah satu bentuk pembinaan UMKM oleh pemerintah adalah melalui program kemitraan dengan perusahaan besar yang disebut:",
+                options: [
+                    "Corporate Social Responsibility (CSR)",
+                    "Bina Lingkungan",
+                    "Program Pemberdayaan Masyarakat",
+                    "Program Kemitraan dan Bina Lingkungan (PKBL) BUMN"
+                ],
+                correctAnswer: 3,
+                explanation: "Program Kemitraan dan Bina Lingkungan (PKBL) BUMN adalah program kemitraan antara BUMN dengan UMKM untuk meningkatkan kemampuan UMKM melalui pembinaan, pendampingan, dan akses permodalan."
+            },
+            
+            // Modul 8: Yayasan (5 soal)
+            {
+                id: 36,
+                module: "Yayasan",
+                question: "Yayasan adalah badan hukum yang didirikan untuk tujuan:",
+                options: [
+                    "Mencari keuntungan bagi pendirinya",
+                    "Sosial, keagamaan, dan kemanusiaan",
+                    "Politik dan kekuasaan",
+                    "Bisnis komersial"
+                ],
+                correctAnswer: 1,
+                explanation: "Menurut UU No. 28 Tahun 2004 tentang Yayasan, yayasan adalah badan hukum yang terdiri atas kekayaan yang dipisahkan dan diperuntukkan untuk mencapai tujuan tertentu di bidang sosial, keagamaan, dan kemanusiaan."
+            },
+            {
+                id: 37,
+                module: "Yayasan",
+                question: "Organ yayasan yang mempunyai wewenang untuk mengangkat dan memberhentikan pengurus adalah:",
+                options: [
+                    "Pembina",
+                    "Pengawas",
+                    "Pengurus",
+                    "Donatur"
+                ],
+                correctAnswer: 0,
+                explanation: "Pembina adalah organ yayasan yang mempunyai wewenang untuk mengangkat dan memberhentikan pengurus, membuat dan mengubah anggaran dasar, serta mengambil keputusan mengenai penggabungan atau pembubaran yayasan."
+            },
+            {
+                id: 38,
+                module: "Yayasan",
+                question: "Yayasan dilarang melakukan kegiatan:",
+                options: [
+                    "Pendidikan dan penelitian",
+                    "Kegiatan sosial dan kemanusiaan",
+                    "Kegiatan usaha yang bertentangan dengan ketertiban umum",
+                    "Pengumpulan dana dari masyarakat"
+                ],
+                correctAnswer: 2,
+                explanation: "Yayasan dilarang melakukan kegiatan yang bertentangan dengan ketertiban umum, kesusilaan, dan peraturan perundang-undangan yang berlaku. Yayasan dapat melakukan kegiatan usaha untuk menunjang pencapaian tujuannya dengan memenuhi persyaratan tertentu."
+            },
+            {
+                id: 39,
+                module: "Yayasan",
+                question: "Kekayaan yayasan yang berasal dari hasil kegiatan usaha yayasan harus dialokasikan untuk:",
+                options: [
+                    "Dibagikan kepada pembina dan pengurus",
+                    "Ditabung untuk kepentingan pribadi pengurus",
+                    "Mencapai tujuan yayasan",
+                    "Dijadikan modal usaha pribadi"
+                ],
+                correctAnswer: 2,
+                explanation: "Seluruh kekayaan yayasan, termasuk yang berasal dari hasil kegiatan usaha yayasan, harus dialokasikan untuk mencapai tujuan yayasan sesuai dengan anggaran dasar dan tidak boleh dibagikan kepada pembina, pengawas, pengurus, atau karyawan yayasan."
+            },
+            {
+                id: 40,
+                module: "Praktik Monopoli dan Persaingan Usaha Tidak Sehat",
+                question: "Lembaga negara yang berwenang mengawasi pelaksanaan UU No. 5 Tahun 1999 tentang Larangan Praktek Monopoli dan Persaingan Usaha Tidak Sehat adalah:",
+                options: [
+                    "Kementerian Perdagangan",
+                    "Komisi Pengawas Persaingan Usaha (KPPU)",
+                    "Badan Koordinasi Penanaman Modal (BKPM)",
+                    "Otoritas Jasa Keuangan (OJK)"
+                ],
+                correctAnswer: 1,
+                explanation: "Komisi Pengawas Persaingan Usaha (KPPU) adalah lembaga independen yang dibentuk berdasarkan UU No. 5 Tahun 1999 untuk mengawasi pelaksanaan undang-undang tersebut dan menegakkan hukum persaingan usaha di Indonesia."
+            }
+        ];
+
+        // Variabel state
+        let userAnswers = new Array(questions.length).fill(null);
+        let showExplanations = false;
+
+        // Inisialisasi aplikasi
+        document.addEventListener('DOMContentLoaded', function() {
+            renderQuestions();
+            updateProgress();
+            
+            // Event listener untuk tombol
+            document.getElementById('checkAnswers').addEventListener('click', checkAnswers);
+            document.getElementById('resetQuiz').addEventListener('click', resetQuiz);
+            document.getElementById('showAll').addEventListener('click', toggleAllExplanations);
+            document.getElementById('reviewAnswers').addEventListener('click', function() {
+                document.getElementById('resultsContainer').classList.remove('show');
+                window.scrollTo(0, 0);
+            });
+        });
+
+        // Fungsi untuk merender soal
+        function renderQuestions() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                questionElement.id = `question-${index}`;
+                
+                let optionsHTML = '';
+                q.options.forEach((option, optIndex) => {
+                    const letter = String.fromCharCode(65 + optIndex); // A, B, C, D
+                    const isSelected = userAnswers[index] === optIndex;
+                    const optionClass = isSelected ? 'option selected' : 'option';
+                    
+                    optionsHTML += `
+                        <div class="${optionClass}" data-question="${index}" data-option="${optIndex}">
+                            <input type="radio" name="question-${index}" id="q${index}-opt${optIndex}" 
+                                   ${isSelected ? 'checked' : ''}>
+                            <label for="q${index}-opt${optIndex}">
+                                <strong>${letter}.</strong> ${option}
+                            </label>
+                        </div>
+                    `;
+                });
+                
+                questionElement.innerHTML = `
+                    <div class="question-number">
+                        <span>Soal Nomor ${index + 1}</span>
+                        <span class="module-indicator">${q.module}</span>
+                    </div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options">${optionsHTML}</div>
+                    <div class="explanation" id="explanation-${index}">
+                        <div class="explanation-title">Pembahasan:</div>
+                        ${q.explanation}
+                    </div>
+                `;
+                
+                container.appendChild(questionElement);
+                
+                // Event listener untuk opsi
+                const optionElements = questionElement.querySelectorAll('.option');
+                optionElements.forEach(opt => {
+                    opt.addEventListener('click', function() {
+                        const questionIndex = parseInt(this.getAttribute('data-question'));
+                        const optionIndex = parseInt(this.getAttribute('data-option'));
+                        
+                        // Update jawaban user
+                        userAnswers[questionIndex] = optionIndex;
+                        
+                        // Update tampilan
+                        updateQuestionDisplay(questionIndex);
+                        updateProgress();
+                    });
+                });
+            });
+        }
+
+        // Update tampilan soal setelah dipilih
+        function updateQuestionDisplay(questionIndex) {
+            const questionElement = document.getElementById(`question-${questionIndex}`);
+            const options = questionElement.querySelectorAll('.option');
+            
+            options.forEach((opt, optIndex) => {
+                const isSelected = userAnswers[questionIndex] === optIndex;
+                
+                if (isSelected) {
+                    opt.classList.add('selected');
+                    opt.querySelector('input').checked = true;
+                } else {
+                    opt.classList.remove('selected');
+                    opt.querySelector('input').checked = false;
+                }
+                
+                // Hapus kelas hasil sebelumnya jika ada
+                opt.classList.remove('correct', 'incorrect');
+            });
+            
+            // Sembunyikan pembahasan jika sedang tidak dalam mode pengecekan
+            if (!showExplanations) {
+                const explanation = document.getElementById(`explanation-${questionIndex}`);
+                explanation.classList.remove('show');
+            }
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const answeredCount = userAnswers.filter(answer => answer !== null).length;
+            const totalQuestions = questions.length;
+            const progressPercentage = (answeredCount / totalQuestions) * 100;
+            
+            document.getElementById('answeredCount').textContent = answeredCount;
+            document.getElementById('remainingCount').textContent = totalQuestions - answeredCount;
+            document.getElementById('quizProgress').style.width = `${progressPercentage}%`;
+        }
+
+        // Periksa jawaban
+        function checkAnswers() {
+            let correctCount = 0;
+            let incorrectCount = 0;
+            let emptyCount = 0;
+            
+            // Tampilkan semua pembahasan
+            showExplanations = true;
+            
+            questions.forEach((q, index) => {
+                const userAnswer = userAnswers[index];
+                const questionElement = document.getElementById(`question-${index}`);
+                const options = questionElement.querySelectorAll('.option');
+                const explanation = document.getElementById(`explanation-${index}`);
+                
+                // Tampilkan pembahasan
+                explanation.classList.add('show');
+                
+                if (userAnswer === null) {
+                    emptyCount++;
+                    // Tidak ada jawaban
+                    options.forEach(opt => {
+                        opt.classList.remove('correct', 'incorrect');
+                    });
+                } else if (userAnswer === q.correctAnswer) {
+                    correctCount++;
+                    // Jawaban benar
+                    options.forEach((opt, optIndex) => {
+                        if (optIndex === q.correctAnswer) {
+                            opt.classList.add('correct');
+                        }
+                    });
+                } else {
+                    incorrectCount++;
+                    // Jawaban salah
+                    options.forEach((opt, optIndex) => {
+                        if (optIndex === q.correctAnswer) {
+                            opt.classList.add('correct');
+                        } else if (optIndex === userAnswer) {
+                            opt.classList.add('incorrect');
+                        }
+                    });
+                }
+            });
+            
+            // Tampilkan hasil
+            showResults(correctCount, incorrectCount, emptyCount);
+        }
+
+        // Tampilkan hasil
+        function showResults(correctCount, incorrectCount, emptyCount) {
+            const totalQuestions = questions.length;
+            const scorePercentage = (correctCount / totalQuestions) * 100;
+            
+            document.getElementById('finalScore').textContent = `${correctCount}/${totalQuestions}`;
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('incorrectCount').textContent = incorrectCount;
+            document.getElementById('emptyCount').textContent = emptyCount;
+            
+            // Pesan berdasarkan skor
+            let message = '';
+            if (scorePercentage >= 85) {
+                message = "Luar biasa! Anda sangat menguasai materi Hukum Perusahaan.";
+            } else if (scorePercentage >= 70) {
+                message = "Bagus! Pemahaman Anda tentang Hukum Perusahaan sudah baik.";
+            } else if (scorePercentage >= 60) {
+                message = "Cukup baik. Tinjau kembali materi yang masih kurang dikuasai.";
+            } else {
+                message = "Perlu belajar lebih giat lagi. Pelajari kembali modul-modul yang tersedia.";
+            }
+            
+            document.getElementById('scoreMessage').textContent = message;
+            document.getElementById('resultsContainer').classList.add('show');
+            
+            // Scroll ke hasil
+            document.getElementById('resultsContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Reset kuis
+        function resetQuiz() {
+            if (confirm("Apakah Anda yakin ingin mereset semua jawaban?")) {
+                userAnswers = new Array(questions.length).fill(null);
+                showExplanations = false;
+                renderQuestions();
+                updateProgress();
+                
+                // Sembunyikan hasil
+                document.getElementById('resultsContainer').classList.remove('show');
+                
+                // Scroll ke atas
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Tampilkan/sembunyikan semua pembahasan
+        function toggleAllExplanations() {
+            showExplanations = !showExplanations;
+            
+            questions.forEach((q, index) => {
+                const explanation = document.getElementById(`explanation-${index}`);
+                if (showExplanations) {
+                    explanation.classList.add('show');
+                } else {
+                    explanation.classList.remove('show');
+                }
+            });
+            
+            // Update teks tombol
+            document.getElementById('showAll').textContent = 
+                showExplanations ? "Sembunyikan Semua Pembahasan" : "Tampilkan Semua Pembahasan";
+        }
+    </script>
+</body>
+</html>
